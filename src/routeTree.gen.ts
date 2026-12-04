@@ -10,33 +10,73 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AkunRouteImport } from './routes/akun'
+import { Route as HitungRouteImport } from './routes/hitung'
+import { Route as JejakRouteImport } from './routes/jejak'
+import { Route as PesananRouteImport } from './routes/pesanan'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AkunRoute = AkunRouteImport.update({
+  id: '/akun',
+  path: '/akun',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HitungRoute = HitungRouteImport.update({
+  id: '/hitung',
+  path: '/hitung',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JejakRoute = JejakRouteImport.update({
+  id: '/jejak',
+  path: '/jejak',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PesananRoute = PesananRouteImport.update({
+  id: '/pesanan',
+  path: '/pesanan',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/akun': typeof AkunRoute
+  '/hitung': typeof HitungRoute
+  '/jejak': typeof JejakRoute
+  '/pesanan': typeof PesananRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/akun': typeof AkunRoute
+  '/hitung': typeof HitungRoute
+  '/jejak': typeof JejakRoute
+  '/pesanan': typeof PesananRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/akun': typeof AkunRoute
+  '/hitung': typeof HitungRoute
+  '/jejak': typeof JejakRoute
+  '/pesanan': typeof PesananRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/akun' | '/hitung' | '/jejak' | '/pesanan'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/akun' | '/hitung' | '/jejak' | '/pesanan'
+  id: '__root__' | '/' | '/akun' | '/hitung' | '/jejak' | '/pesanan'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AkunRoute: typeof AkunRoute
+  HitungRoute: typeof HitungRoute
+  JejakRoute: typeof JejakRoute
+  PesananRoute: typeof PesananRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +88,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/akun': {
+      id: '/akun'
+      path: '/akun'
+      fullPath: '/akun'
+      preLoaderRoute: typeof AkunRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hitung': {
+      id: '/hitung'
+      path: '/hitung'
+      fullPath: '/hitung'
+      preLoaderRoute: typeof HitungRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jejak': {
+      id: '/jejak'
+      path: '/jejak'
+      fullPath: '/jejak'
+      preLoaderRoute: typeof JejakRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pesanan': {
+      id: '/pesanan'
+      path: '/pesanan'
+      fullPath: '/pesanan'
+      preLoaderRoute: typeof PesananRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AkunRoute: AkunRoute,
+  HitungRoute: HitungRoute,
+  JejakRoute: JejakRoute,
+  PesananRoute: PesananRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
