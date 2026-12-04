@@ -12,8 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { BottomNav } from "../components/revalt/BottomNav";
-import { ProtoChip } from "../components/revalt/ProtoChip";
+import { PhoneShell } from "../components/revalt/PhoneShell";
 
 function NotFoundComponent() {
   return (
@@ -132,15 +131,9 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <div className="min-h-dvh bg-deep">
-        <div className="relative mx-auto min-h-dvh max-w-[390px] bg-mint">
-          <ProtoChip />
-          <main className="px-4 pb-32 pt-14">
-            <Outlet />
-          </main>
-          <BottomNav />
-        </div>
-      </div>
+      <PhoneShell>
+        <Outlet />
+      </PhoneShell>
     </QueryClientProvider>
   );
 }

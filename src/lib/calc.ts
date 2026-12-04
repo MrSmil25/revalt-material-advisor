@@ -37,3 +37,13 @@ export function calcEstimate(areaM2: number): Estimate {
     fiberKg: Math.round(sheets * FIBER_PER_SHEET_KG * 10) / 10,
   };
 }
+
+/** Self-check against the brief's 280 m² sample. */
+export function runCalcSelfCheck() {
+  const e = calcEstimate(280);
+  const expected = { sheets: 102, subtotal: 28050000, ppn: 3085500, total: 31135500, downPayment: 15567750 };
+  const results = (Object.keys(expected) as (keyof typeof expected)[]).map((k) => ({
+    key: k, expected: expected[k], actual: e[k], pass: e[k] === expected[k],
+  }));
+  return { pass: results.every((r) => r.pass), results };
+}

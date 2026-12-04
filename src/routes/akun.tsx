@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PageTitle } from "../components/revalt/PageTitle";
 
 export const Route = createFileRoute("/akun")({
   head: () => ({
@@ -12,5 +11,14 @@ export const Route = createFileRoute("/akun")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  component: () => <PageTitle>Akun</PageTitle>,
+  component: Akun,
 });
+
+function Akun() {
+  return (
+    <div className="flex flex-col gap-2 pt-2">
+      <h1 className="text-title text-ink">Andi · Kontraktor fit-out</h1>
+      <p className="text-body text-muted-foreground">Versi prototipe 0.1</p>
+    </div>
+  );
+}

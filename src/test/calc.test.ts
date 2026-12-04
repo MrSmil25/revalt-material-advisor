@@ -17,3 +17,12 @@ describe("Revalt estimate for 280 m²", () => {
 describe("date format", () => {
   it("Indonesian short month", () => expect(formatDate("2027-08-12")).toBe("12 Agu 2027"));
 });
+
+import { runCalcSelfCheck } from "../lib/calc";
+describe("calc self-check", () => {
+  it("passes all five brief values", () => {
+    const r = runCalcSelfCheck();
+    console.log(JSON.stringify(r.results));
+    expect(r.pass).toBe(true);
+  });
+});

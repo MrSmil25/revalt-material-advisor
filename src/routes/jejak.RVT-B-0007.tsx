@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageTitle } from "../components/revalt/PageTitle";
 
-export const Route = createFileRoute("/jejak")({
+export const Route = createFileRoute("/jejak/RVT-B-0007")({
   head: () => ({
     meta: [
       { title: "Halaman Jejak · Revalt" },
